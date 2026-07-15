@@ -1,8 +1,8 @@
-# Blog Pessoal API
+# CRUD de Categorias API
 
-API REST desenvolvida durante os estudos de **NestJS**, simulando o backend de uma aplicação de blog, permitindo o gerenciamento de usuários, postagens e temas.
+API REST desenvolvida com **NestJS** para realizar operações de CRUD (Create, Read, Update e Delete) em categorias.
 
-O projeto segue os princípios de arquitetura modular do NestJS e implementa autenticação utilizando JWT para proteger os endpoints privados.
+Este projeto foi criado com o objetivo de praticar conceitos fundamentais do desenvolvimento backend utilizando TypeScript, NestJS, TypeORM e banco de dados MySQL.
 
 ---
 
@@ -11,137 +11,71 @@ O projeto segue os princípios de arquitetura modular do NestJS e implementa aut
 * NestJS
 * TypeScript
 * TypeORM
-* PostgreSQL
-* SQLite (desenvolvimento)
-* JWT (JSON Web Token)
-* Passport
-* Bcrypt
-* Class Validator
-* Swagger
+* MySQL
 * Node.js
 
 ---
 
-## 📁 Estrutura do projeto
+## Funcionalidades
 
-```
+* ✅ Cadastrar categorias
+* ✅ Listar todas as categorias
+* ✅ Buscar categoria por ID
+* ✅ Atualizar categorias
+* ✅ Excluir categorias
+
+---
+
+## Estrutura do projeto
+
+```text
 src
 │
-├── auth
-│   ├── controllers
-│   ├── bcrypt
-│   ├── constants
-│   └── entities
-│
-├── postagem
+├── categoria
 │   ├── controllers
 │   ├── entities
 │   ├── services
-│   └── repository
-│
-├── tema
-│   ├── controllers
-│   ├── entities
-│   ├── services
-│   └── repository
-│
-├── usuario
-│   ├── controller
-│   ├── entities
-│   ├── services
-│   └── repository
+│   └── categoria.module.ts
 │
 ├── app.module.ts
+├── app.controller.ts
+├── app.service.ts
 └── main.ts
 ```
 
 ---
 
-# Funcionalidades
+## Como executar o projeto
 
-* Cadastro de usuários
-* Login com autenticação JWT
-* Criptografia de senha utilizando Bcrypt
-* CRUD completo de usuários
-* CRUD completo de postagens
-* CRUD completo de temas
-* Relacionamento entre usuários, postagens e temas
-* Validação dos dados enviados
-* Documentação automática com Swagger
-
----
-
-# Autenticação
-
-A autenticação utiliza **JWT (JSON Web Token)**.
-
-Após realizar o login, a API retorna um token que deve ser enviado em todas as requisições protegidas.
-
-Exemplo:
-
-```
-Authorization: Bearer seu_token_aqui
-```
-
----
-
-# Documentação
-
-Após iniciar a aplicação, a documentação pode ser acessada em:
-
-```
-http://localhost:4000/swagger
-```
-
-# Como executar o projeto
-
-## Clone o repositório
+Clone o repositório:
 
 ```bash
-git clone https://github.com/lais-codes/blogpessoal_nest
+git clone https://github.com/lais-codes/projeto_final_bloco_02
 ```
 
-Entre na pasta
+Entre na pasta do projeto:
 
 ```bash
-cd blogpessoal_nest
+cd projeto_final_bloco_02
 ```
 
-Instale as dependências
+Instale as dependências:
 
 ```bash
 npm install
 ```
 
-Configure as variáveis de ambiente.
+Configure a conexão com o banco de dados MySQL no projeto.
 
-Exemplo:
-
-```env
-DATABASE_URL=postgresql://usuario:senha@localhost:5432/blogpessoal
-
-JWT_SECRET=minha_senha
-
-PORT=4000
-```
-
-Execute em modo desenvolvimento
+Execute em modo de desenvolvimento:
 
 ```bash
 npm run start:dev
 ```
 
-Ou execute a versão de produção
-
-```bash
-npm run build
-
-npm run start:prod
-```
-
 ---
 
-# Scripts disponíveis
+## Scripts disponíveis
 
 ```bash
 npm run start
@@ -153,7 +87,7 @@ Inicia a aplicação.
 npm run start:dev
 ```
 
-Executa em modo desenvolvimento.
+Executa a aplicação em modo desenvolvimento.
 
 ```bash
 npm run build
@@ -175,41 +109,27 @@ Executa os testes.
 
 ---
 
-# Banco de dados
+## Banco de dados
 
-O projeto utiliza PostgreSQL através do TypeORM.
+O projeto utiliza **MySQL** integrado ao **TypeORM** para persistência dos dados.
 
-As entidades principais são:
+Entidade implementada:
 
-* Usuário
-* Postagem
-* Tema
+* Categoria
 
 ---
 
-# Principais conceitos aplicados
+## 📚 Conceitos aplicados
 
 * Arquitetura modular do NestJS
-* REST API
+* API REST
 * Controllers
 * Services
-* Repositories
+* TypeORM
 * Injeção de Dependência
-* DTOs
-* Validação de dados
-* Relacionamentos entre entidades
-* Autenticação JWT
-* Criptografia de senhas
-* Documentação Swagger
+* Operações CRUD
+* Persistência de dados com MySQL
 
 ---
 
-## Front-end
-
-O front-end desta aplicação foi desenvolvido em React e está disponível no repositório abaixo:
-
-🔗 https://github.com/lais-codes/blog_pessoal_react
-
----
-
-Este projeto foi desenvolvido para fins de estudo e aprendizado durante a formação em desenvolvimento Full Stack da Generation Brasil.
+Este projeto foi desenvolvido para fins de estudo e aprendizado durante a formação em Desenvolvimento Full Stack da Generation Brasil.
