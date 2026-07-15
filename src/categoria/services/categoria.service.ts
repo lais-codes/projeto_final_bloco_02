@@ -12,16 +12,18 @@ export class CategoriaService {
   ) {}
 
   async findAll(): Promise<Categoria[]> {
-    return await this.categoriaRepository.find();
+    return await this.categoriaRepository.find({
+        relations: ['produtos']
+    });
   }
 
   async findById(id: number): Promise<Categoria> {
     const categoria = await this.categoriaRepository.findOne({
       where: { id }
     });
-
-    if (!categoria)
+    if (!categoria) {
       throw new HttpException('Categoria não encontrada!', HttpStatus.NOT_FOUND);
+    }
     return categoria;
   }
 
@@ -41,7 +43,7 @@ export class CategoriaService {
     if (!categoria.id) {
         throw new HttpException('ID é obrigatório', HttpStatus.BAD_REQUEST);
     }
-    
+
     await this.findById(categoria.id);
     return await this.categoriaRepository.save(categoria);
   }
