@@ -93,10 +93,6 @@ Após iniciar a aplicação, a documentação pode ser acessada em:
 http://localhost:4000/swagger
 ```
 
-*(A porta pode variar conforme a configuração do projeto.)*
-
----
-
 # Como executar o projeto
 
 ## Clone o repositório
